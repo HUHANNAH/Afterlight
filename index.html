@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Afterlight 是一项关于数字生活、基础设施与生态承载力的独立设计研究。">
+<title>Afterlight · 数字生活的生态账本</title><link rel="stylesheet" href="site.css">
+<script src="model.js" defer></script><script src="site.js" defer></script>
+</head>
+<body>
+<header class="nav wrap"><a class="wordmark" href="#home">Afterlight<span>.</span></a><nav aria-label="导航"><a href="#assessment">评估</a><a href="#method">方法</a><a href="article/preview.html">研究文章 ↗</a></nav></header>
+<main id="home">
+  <section class="hero wrap">
+    <div class="hero-copy"><p class="eyebrow"><span></span> DIGITAL FOOTPRINT STUDY</p><h1>屏幕熄灭以后<span>，</span></h1><p class="hero-deck">资源仍在流动。</p><p class="intro">一段视频、一次生成、一台迟迟舍不得换的设备。把这些数字习惯放进一整年的生态账本，看看它们怎样改变资源需求。</p><div class="actions"><a class="btn" href="#assessment">开始我的评估 <span>↗</span></a><button id="demo" class="text-button" type="button">查看示例报告</button></div></div>
+    <figure class="hero-art"><img src="assets/servers.jpg" alt="数据中心内，服务器机柜沿走廊两侧排列"><figcaption><span>01 / DIGITAL INFRASTRUCTURE</span><span>BRETT SAYLES · PEXELS</span></figcaption></figure>
+  </section>
+  <div class="strip"><div class="wrap"><p>从一小段播放开始，追到一整年的资源消耗。</p><span>VIDEO &nbsp; / &nbsp; AI &nbsp; / &nbsp; DEVICES</span></div></div>
+  <section class="wrap assessment" id="assessment" aria-labelledby="assessment-title">
+    <div class="section-heading"><p class="eyebrow">01 / ASSESSMENT</p><h2 id="assessment-title">从你的个人超载日开始</h2><p>先在 Global Footprint Network 官网获得个人日期，再回来记录一周的数字习惯。</p></div>
+    <div class="survey-layout"><aside class="stepper" id="steps" aria-label="评估步骤"></aside>
+    <form id="survey"><div id="step-body"></div><div class="form-footer"><button type="button" class="text-button" id="back">上一步</button><button type="submit" class="btn" id="next">下一步 ↗</button></div></form></div>
+  </section>
+  <section class="report" id="report" hidden aria-label="个人数字生态情景报告"></section>
+  <section class="method wrap" id="method">
+    <p class="eyebrow">03 / METHODOLOGY</p><h2>每一笔怎么算</h2>
+    <p class="intro">Afterlight 以年度为边界，把使用阶段和设备制造拆开。网页独立运行，回答只用于当前浏览器页面内的计算。</p>
+    <details open><summary>从流量、设备和 AI 请求到年度电量</summary><div>每天的行为乘 365，每周的行为乘 52。终端按功率 × 小时。视频每小时用 0.55 / 1.25 / 2.5 / 7 GB（480p / 720p / 1080p / 4K），短视频、长视频、直播再乘 0.85 / 1 / 1.18。Wi-Fi、混合、移动网络分别取 0.010 / 0.0225 / 0.035 kWh/GB。视频机房按 0.004 kWh/GB + 0.003 kWh/h，含分摊的存储、处理、推荐与冷却。后台时段终端功率减半，传输保持原画质。手机、平板、电脑、电视取 5 / 10 / 30 / 75 W。</div></details>
+    <details><summary>AI、其他服务和设备制造的假设</summary><div>AI 文本、图像、动态生成分别取 0.5 / 5 / 80 Wh/ 次的机房用电，另按每次一分钟终端使用和少量传输计。音频按 0.002 kWh/h 的终端电耗、0.09 GB/h、0.001 kWh/h 的机房用电。视频通话按 0.8 GB/h 和 0.006 kWh/h 机房用电，加上终端。云存储按 0.02 kWh/(GB·年)；若已计入某服务的存储，填写额外长期保留的云空间。制造排放包络为手机 65、平板 100、电脑 220、电视 300 kg CO₂e，除以寿命，再按每年使用时长 ÷ 1,825 小时分摊，分摊上限为 60%。服务系数和设备包络均为情景参数，随着部署条件变化。</div></details>
+    <details><summary>从官网日期到个人数字情景</summary><div>将个人日期的月、日投到 365 天的非闰年刻度，得到基准日序 D。2 月 29 日以 2 月 28 日输入。给定参考承载面积 C，反推出基准等效需求 B = 365 × C ÷ D；加入数字碳吸收面积增量 A 后，情景日序为 D ÷ (1 + A ÷ B)。日历向上取整，同时保留未取整的位移。C 为可调的示例尺度，日期本身无法确定绝对面积。A 以运行及设备制造碳排放（吨）除以假设吸收率，再乘额外计入比例。默认 25% 仅供探索，0% 可检查完全重叠时的结果。报告不直接换算官方的全球公顷 gha。机房电耗乘 0.35 L/kWh 单列直接冷却耗水，不计入日期。区间采用网络和机房系数 0.5× 至 2×，表示参数敏感性。</div></details>
+    <div class="reading"><a href="https://overshoot.footprintnetwork.org/2026-calculation/">Global Footprint Network <span>全球超载日方法 ↗</span></a><a href="https://www.iea.org/reports/energy-and-ai">IEA · Energy and AI <span>算力与电力需求 ↗</span></a><a href="https://www.iea.org/commentaries/the-carbon-footprint-of-streaming-video-fact-checking-the-headlines">IEA · Streaming Video <span>流媒体估算边界 ↗</span></a><a href="https://ewastemonitor.info/the-global-e-waste-monitor-2024/">Global E-waste Monitor <span>设备与电子废弃物 ↗</span></a></div>
+  </section>
+</main>
+<footer><div class="wrap"><span class="wordmark">Afterlight<span>.</span></span><p>《屏幕之外》独立课程研究原型 · 胡欣楠、刘竞而、田悦霖</p><a href="#home">回到顶部 ↑</a></div></footer>
+</body>
+</html>
